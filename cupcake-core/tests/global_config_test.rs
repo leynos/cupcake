@@ -3,7 +3,6 @@
 use anyhow::Result;
 use cupcake_core::engine::global_config::GlobalPaths;
 use cupcake_core::fs_access;
-use serial_test::serial;
 use std::env;
 use std::process::Command;
 use tempfile::TempDir;
@@ -12,7 +11,6 @@ use tempfile::TempDir;
 const ABSENCE_CHILD: &str = "CUPCAKE_TEST_GLOBAL_CONFIG_ABSENCE_CHILD";
 
 #[test]
-#[serial]
 fn test_global_config_cli_override_discovery() -> Result<()> {
     // Create a temporary directory to act as global config
     let temp_dir = TempDir::new()?;
@@ -35,7 +33,6 @@ fn test_global_config_cli_override_discovery() -> Result<()> {
 }
 
 #[test]
-#[serial]
 fn test_global_config_graceful_absence() -> Result<()> {
     // Run in a child whose HOME is a temp dir that doesn't have cupcake config.
     if env::var_os(ABSENCE_CHILD).is_none() {
@@ -71,7 +68,6 @@ fn test_global_config_graceful_absence() -> Result<()> {
 }
 
 #[test]
-#[serial]
 fn test_global_config_initialization() -> Result<()> {
     let temp_dir = TempDir::new()?;
     let global_root = temp_dir.path().to_path_buf();
@@ -115,7 +111,6 @@ fn test_global_config_initialization() -> Result<()> {
 }
 
 #[test]
-#[serial]
 fn test_platform_specific_paths() {
     // This test verifies the platform-specific logic works
     // It doesn't assert specific paths since they vary by platform
