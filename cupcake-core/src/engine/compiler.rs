@@ -98,8 +98,14 @@ pub async fn compile_policies_with_namespace(
 
     // Debug: Save WASM to temp file for inspection
     // Use a different temp file since the compilation temp_dir will be auto-deleted
-    let debug_wasm_path =
-        std::env::temp_dir().join(format!("cupcake-debug-{}.wasm", std::process::id()));
+    // The sequence number keeps concurrent compilations in one process (parallel tests,
+    // multiple engines) from truncating each other's dump.
+    static DEBUG_DUMP_SEQUENCE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let sequence = DEBUG_DUMP_SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let debug_wasm_path = std::env::temp_dir().join(format!(
+        "cupcake-debug-{}-{sequence}.wasm",
+        std::process::id()
+    ));
     tokio::fs::write(&debug_wasm_path, &wasm_bytes).await?;
     debug!("Saved WASM to {:?} for debugging", debug_wasm_path);
 

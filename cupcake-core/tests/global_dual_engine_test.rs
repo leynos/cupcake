@@ -3,7 +3,6 @@
 use anyhow::Result;
 use cupcake_core::engine::{global_config::GlobalPaths, Engine};
 use cupcake_core::fs_access;
-use serial_test::serial;
 use tempfile::TempDir;
 
 #[path = "common/global_config.rs"]
@@ -15,7 +14,6 @@ mod project;
 
 /// Test that engine initializes correctly without global config
 #[tokio::test]
-#[serial]
 async fn test_engine_without_global_config() -> Result<()> {
     // Initialize test logging
     logging::init_test_logging();
@@ -54,7 +52,6 @@ async fn test_engine_without_global_config() -> Result<()> {
 
 /// Test that engine initializes with both global and project config
 #[tokio::test]
-#[serial]
 async fn test_engine_with_global_config() -> Result<()> {
     // Initialize test logging
     logging::init_test_logging();
@@ -111,7 +108,6 @@ add_context contains "Global policy active"
 
 /// Test namespace isolation - global and project policies don't interfere
 #[tokio::test]
-#[serial]
 async fn test_namespace_isolation() -> Result<()> {
     // Initialize test logging
     logging::init_test_logging();

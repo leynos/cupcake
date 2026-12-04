@@ -27,11 +27,9 @@ mod tests {
     use cupcake_core::engine::Engine;
     use cupcake_core::fs_access;
     use serde_json::json;
-    use serial_test::serial;
     use tempfile::TempDir;
 
     #[tokio::test]
-    #[serial]
     async fn test_global_system_protection_builtin() -> Result<()> {
         crate::init_test_logging();
 
@@ -86,7 +84,6 @@ mod tests {
     }
 
     #[tokio::test]
-    #[serial]
     async fn test_global_sensitive_data_builtin() -> Result<()> {
         crate::init_test_logging();
 
@@ -135,7 +132,6 @@ mod tests {
     }
 
     #[tokio::test]
-    #[serial]
     async fn test_global_cupcake_exec_builtin() -> Result<()> {
         crate::init_test_logging();
 
@@ -184,7 +180,6 @@ mod tests {
     }
 
     #[tokio::test]
-    #[serial]
     async fn test_global_builtins_disabled() -> Result<()> {
         crate::init_test_logging();
 
