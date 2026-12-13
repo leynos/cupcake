@@ -44,7 +44,6 @@ path = "src/main.rs"
 
 [dev-dependencies]
 tempfile = "3.8"
-serial_test = "3.2"
 
 [features]
 watchdog = ["cupcake-core/watchdog"]

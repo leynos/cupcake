@@ -4,11 +4,9 @@ use anyhow::Result;
 use cupcake_core::engine::Engine;
 use cupcake_core::fs_access;
 use serde_json::json;
-use serial_test::serial;
 use tempfile::TempDir;
 
 #[tokio::test]
-#[serial]
 async fn test_global_builtin_signals() -> Result<()> {
     crate::init_test_logging();
 
