@@ -73,6 +73,20 @@ image's package at the pinned version `mold=2.30.0+dfsg-1build1`. Move the
 workflows onto `setup-rust` with `install-mold: 'true'`, and drop these steps,
 when leynos/cupcake#1 settles the toolchain.
 
+## Gates
+
+The `Makefile` gives the gates the names that other estate repositories use:
+`check-fmt`, `lint`, `test`, `spelling`, `markdownlint` and `nixie`. `lint` and
+`test` run what CI runs, and `test` needs `opa` on `PATH`. The `justfile`
+remains the runner for development recipes and the binding tests.
+
+`lint` builds the Python binding through Whitaker. PyO3 0.23 supports Python up
+to 3.13, so set `PYO3_PYTHON` to a supported interpreter when the default is
+newer.
+
+`spelling` and `markdownlint` cover only the documents this repository
+maintains, because the rest follows `eqtylab/cupcake`.
+
 ## Integration tests
 
 Integration tests under `cupcake-core/tests` and `cupcake-cli/tests` touch the
