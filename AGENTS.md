@@ -28,4 +28,5 @@ spelling. `docs/contents.md` lists the documents this repository maintains.
 
 The Markdown and spelling checks cover those documents only. Upstream's
 documentation is left as upstream writes it. Add a new repository-maintained
-document to `OWNED_MARKDOWN` in the `Makefile` and to the exceptions in `typos.local.toml`.
+document to `OWNED_MARKDOWN` in the
+`Makefile`. The gates fail if a listed file is missing.

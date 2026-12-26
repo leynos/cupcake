@@ -1,7 +1,7 @@
 # Estate gates. The `justfile` remains the development command runner; these
 # targets give the same names as the other estate repositories and run what CI
 # runs.
-.PHONY: help all check-fmt lint test spelling markdownlint nixie
+.PHONY: help all check-fmt lint test spelling markdownlint nixie owned-markdown
 
 CARGO ?= cargo
 WHITAKER ?= whitaker
@@ -21,6 +21,13 @@ OWNED_MARKDOWN = AGENTS.md docs/contents.md docs/users-guide.md \
 
 all: check-fmt lint test markdownlint ## Run every gate
 
+# The linters skip a path that does not exist, so a renamed or deleted document
+# would silently leave the checks. Fail instead.
+owned-markdown: ## Check that every document in OWNED_MARKDOWN exists
+	@for file in $(OWNED_MARKDOWN); do \
+		test -f "$$file" || { echo "OWNED_MARKDOWN names a missing file: $$file" >&2; exit 1; }; \
+	done
+
 check-fmt: ## Verify Rust formatting
 	$(CARGO) fmt --all -- --check
 
@@ -37,10 +44,10 @@ test: ## Run the unit tests and doctests, as CI does (needs opa)
 spelling: ## Enforce en-GB-oxendict spelling in the documents we maintain
 	$(TYPOS_CONFIG_BUILDER) gate --repository .
 
-markdownlint: spelling ## Lint the documents we maintain and enforce spelling
+markdownlint: owned-markdown spelling ## Lint the documents we maintain and enforce spelling
 	$(MDLINT) $(OWNED_MARKDOWN)
 
-nixie: ## Validate Mermaid diagrams in the documents we maintain
+nixie: owned-markdown ## Validate Mermaid diagrams in the documents we maintain
 	$(NIXIE) --no-sandbox $(OWNED_MARKDOWN)
 
 help: ## Show the available targets
