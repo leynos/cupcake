@@ -99,3 +99,8 @@ temp-reference/
 
 
 temp-specs
+# Spelling-check caches
+.typos-oxendict-base.json
+.typos-oxendict-base.toml
+.uv-cache/
+.uv-tools/

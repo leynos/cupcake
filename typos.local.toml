@@ -1,0 +1,59 @@
+# Repository-specific exceptions to the shared en-GB-oxendict policy.
+
+schema = 1
+
+[oxford]
+stems = []
+
+[words]
+# `mold` is the linker's name, not the fungus.
+accepted = ["mold"]
+
+[words.corrections]
+
+[patterns]
+ignore = [
+  # Inline code spans are masked; the shared dictionary does not mask them yet.
+  '`[^`\n]+`',
+]
+
+[files]
+# This repository follows `eqtylab/cupcake`, whose sources and documentation use
+# American spelling. Rewriting them would break later merges, so upstream's
+# paths are excluded and only the documents maintained here are checked.
+exclude = [
+  ".cargo/",
+  ".github/",
+  ".gitignore",
+  "CITATION.cff",
+  "CLAUDE.md",
+  "CONTRIBUTING.md",
+  "Cargo.lock",
+  "Cargo.toml",
+  "LICENSE",
+  "README.md",
+  "clippy.toml",
+  "cupcake-cli/",
+  "cupcake-core/",
+  "cupcake-plugins/",
+  "cupcake-py/",
+  "cupcake-ts/",
+  "docs/.gitignore",
+  "docs/.python-version",
+  "docs/README.md",
+  "docs/agents/",
+  "docs/docs/",
+  "docs/main.py",
+  "docs/overrides/",
+  "docs/pyproject.toml",
+  "docs/uv.lock",
+  "docs/zensical.toml",
+  "dylint.toml",
+  "examples/",
+  "fixtures/",
+  "flake.lock",
+  "flake.nix",
+  "justfile",
+  "rust-toolchain.toml",
+  "scripts/",
+]
