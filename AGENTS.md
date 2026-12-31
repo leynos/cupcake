@@ -21,6 +21,11 @@ Run these before committing, one at a time:
 The `justfile` holds the development recipes, including the Python and
 TypeScript binding tests.
 
+`make lint` starts with `make yamllint` and `make actionlint`, which need
+`yamllint`, `actionlint` and ShellCheck on `PATH`. The `Lint` workflow runs only
+those two targets. Upstream's files with findings are ignored in
+`.yamllint.yml` and `.github/actionlint.yaml` rather than edited.
+
 ## Documentation
 
 Follow `docs/documentation-style-guide.md` and write British English with Oxford

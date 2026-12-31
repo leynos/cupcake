@@ -1,0 +1,20 @@
+# Estate actionlint configuration: runner labels that GitHub does not host.
+self-hosted-runner:
+  labels:
+    - ubicloud-*
+
+# Upstream's workflows: their ShellCheck findings are upstream's to fix, and
+# editing them would make later merges conflict.
+paths:
+  .github/workflows/ci-full.yml:
+    ignore:
+      - 'shellcheck reported issue'
+  .github/workflows/debug-claude.yml:
+    ignore:
+      - 'shellcheck reported issue'
+  .github/workflows/release.yml:
+    ignore:
+      - 'shellcheck reported issue'
+  .github/workflows/release-opencode-plugin.yml:
+    ignore:
+      - 'shellcheck reported issue'
