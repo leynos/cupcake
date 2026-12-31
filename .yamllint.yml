@@ -1,0 +1,10 @@
+---
+extends: .yamllint-estate.yml
+# Upstream's files, left as upstream writes them so that later merges stay clean
+# (AGENTS.md, "Following upstream"). A local `ignore` replaces the base one, so
+# the Helm template glob is restated.
+ignore: |
+  **/charts/**/templates/
+  .github/workflows/debug-claude.yml
+  .github/workflows/test-install.yml
+  fixtures/init/base-config.yml

@@ -1,7 +1,7 @@
 # Estate gates. The `justfile` remains the development command runner; these
 # targets give the same names as the other estate repositories and run what CI
 # runs.
-.PHONY: help all check-fmt lint test spelling markdownlint nixie owned-markdown
+.PHONY: help all check-fmt lint test spelling markdownlint nixie owned-markdown yamllint actionlint
 
 CARGO ?= cargo
 WHITAKER ?= whitaker
@@ -31,7 +31,7 @@ owned-markdown: ## Check that every document in OWNED_MARKDOWN exists
 check-fmt: ## Verify Rust formatting
 	$(CARGO) fmt --all -- --check
 
-lint: ## Run Clippy and the Whitaker suite with warnings denied
+lint: yamllint actionlint ## Run Clippy and the Whitaker suite with warnings denied
 	$(CARGO) clippy --all-targets --all-features -- -D warnings
 	env -u RUSTFLAGS -u CARGO_ENCODED_RUSTFLAGS -u CARGO_PROFILE_DEV_CODEGEN_BACKEND \
 		-u CARGO_BUILD_TARGET -u CFLAGS -u LDFLAGS DYLINT_RUSTFLAGS="-D warnings" \
@@ -53,3 +53,15 @@ nixie: owned-markdown ## Validate Mermaid diagrams in the documents we maintain
 help: ## Show the available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
 	awk 'BEGIN {FS = ":.*?## "}; {printf "%-14s %s\n", $$1, $$2}'
+
+YAMLLINT ?= yamllint
+ACTIONLINT ?= actionlint
+
+# yamllint reads `.yamllint.yml`, which extends `.yamllint-estate.yml`, and
+# resolves that path against the working directory, so it runs from the root.
+yamllint: ## Lint every tracked YAML file strictly
+	git ls-files --cached -- '*.yml' '*.yaml' >/dev/null
+	git ls-files -z '*.yml' '*.yaml' | xargs -0 -r $(YAMLLINT) --strict --
+
+actionlint: ## Lint the GitHub Actions workflows, including their shell scripts
+	$(ACTIONLINT)
